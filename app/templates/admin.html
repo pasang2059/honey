@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Admin Panel</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Display name</th>
+                <th>Role</th>
+                <th>Enabled</th>
+                <th>Created</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u["id"] }}</td>
+                <td>{{ u["username"] }}</td>
+                <td>{{ u["display_name"] or "" }}</td>
+                <td>{{ u["role"] }}</td>
+                <td>{{ "Yes" if u["enabled"] else "No" }}</td>
+                <td>{{ u["created_at"] }}</td>
+                <td>
+                    {% if u["enabled"] %}
+                    <form method="post" action="{{ url_for('disable_user', user_id=u['id']) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit">Disable</button>
+                    </form>
+                    {% else %}
+                    <form method="post" action="{{ url_for('enable_user', user_id=u['id']) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit">Enable</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

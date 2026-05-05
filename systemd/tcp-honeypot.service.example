@@ -1,0 +1,15 @@
+[Unit]
+Description=Group32 TCP Honeypot
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/opt/honeypot-project/honeypots
+Environment="TCP_HONEYPOT_LOG=/var/log/honeypot-project/tcp_honeypot.log"
+ExecStart=/usr/bin/python3 /opt/honeypot-project/honeypots/tcp_honeypot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

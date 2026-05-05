@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Register</h2>
+
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+        <label>Username</label>
+        <input type="text" name="username" required maxlength="30">
+
+        <label>Display name</label>
+        <input type="text" name="display_name" maxlength="80">
+
+        <label>Password</label>
+        <input type="password" name="password" required minlength="8">
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+{% endblock %}

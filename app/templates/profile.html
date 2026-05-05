@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Profile</h2>
+
+    <p><strong>Username:</strong> {{ user["username"] }}</p>
+    <p><strong>Role:</strong> {{ user["role"] }}</p>
+    <p><strong>Status:</strong> {{ "Enabled" if user["enabled"] else "Disabled" }}</p>
+
+    {% if user["avatar_filename"] %}
+        <img class="avatar" src="{{ url_for('uploaded_file', filename=user['avatar_filename']) }}" alt="Avatar">
+    {% endif %}
+
+    <h3>Update profile</h3>
+
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+        <label>Display name</label>
+        <input type="text" name="display_name" maxlength="80" value="{{ user['display_name'] or '' }}">
+
+        <label>Bio</label>
+        <textarea name="bio" maxlength="300">{{ user["bio"] or "" }}</textarea>
+
+        <button type="submit">Save profile</button>
+    </form>
+
+    <h3>Upload avatar</h3>
+
+    <form method="post" action="{{ url_for('upload_avatar') }}" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+        <input type="file" name="avatar" accept=".jpg,.jpeg,.png,.gif" required>
+
+        <button type="submit">Upload avatar</button>
+    </form>
+</section>
+{% endblock %}

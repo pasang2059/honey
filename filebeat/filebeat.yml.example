@@ -1,0 +1,80 @@
+filebeat.inputs:
+
+  - type: filestream
+    id: group32-nginx-access
+    enabled: true
+    paths:
+      - /var/log/nginx/access.log
+    fields:
+      project: group32_honeypot
+      log_type: nginx_access
+    fields_under_root: true
+
+  - type: filestream
+    id: group32-nginx-error
+    enabled: true
+    paths:
+      - /var/log/nginx/error.log
+    fields:
+      project: group32_honeypot
+      log_type: nginx_error
+    fields_under_root: true
+
+  - type: filestream
+    id: group32-app-security
+    enabled: true
+    paths:
+      - /var/log/honeypot-project/app_security.log
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      project: group32_honeypot
+      log_type: app_security
+    fields_under_root: true
+
+  - type: filestream
+    id: group32-web-honeypot
+    enabled: true
+    paths:
+      - /var/log/honeypot-project/web_honeypot.log
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      project: group32_honeypot
+      log_type: web_honeypot
+    fields_under_root: true
+
+  - type: filestream
+    id: group32-tcp-honeypot
+    enabled: true
+    paths:
+      - /var/log/honeypot-project/tcp_honeypot.log
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      project: group32_honeypot
+      log_type: tcp_honeypot
+    fields_under_root: true
+
+
+output.elasticsearch:
+  hosts: ["https://elastic.hp.edu.technet.howest.be:9200"]
+  username: "group32"
+  password: "CHANGE_ME_ON_VM_ONLY"
+  ssl.certificate_authorities: ["/etc/filebeat/certs/elastic_http_ca.crt"]
+
+
+setup.kibana:
+  host: "https://kibana.hp.edu.technet.howest.be:5601"
+  ssl.certificate_authorities: ["/etc/filebeat/certs/kibana_http_ca.crt"]
+
+
+processors:
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~

@@ -1,0 +1,17 @@
+[Unit]
+Description=Group32 Honeypot Flask Web Application
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/honeypot-project/app
+Environment="SECRET_KEY=CHANGE_THIS_TO_A_LONG_RANDOM_SECRET"
+Environment="SESSION_COOKIE_SECURE=true"
+Environment="HONEYPOT_LOG_DIR=/var/log/honeypot-project"
+ExecStart=/opt/honeypot-project/app/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
